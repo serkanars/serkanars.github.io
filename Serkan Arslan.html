@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Serkan Arslan</title>
+<meta name="claude:search" content="Kişisel portfolyo sitesi: bir veri bilimcinin işlerini, projelerini, kariyerini ve iletişim bilgilerini anlatan etkileşimli tek sayfa. Açılışta imleçle şekillenen canlı bir kayıp yüzeyi (eş yükselti haritası) ve üzerinde gradyan inişi yapan optimizasyon noktaları var. Sıcaklık ayarlı bir token örnekleyici ve yeteneklerin gömme uzayı haritası gibi oynanabilir bölümler içerir. Siyah zemin, kırık beyaz yazı ve mercan vurgulu editoryal görünüm.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--blue:#f2f0ea;--bg:#0a0a0a;--panel:#141414;--ink:#f2f0ea;--mute:#9b9a96;--line:#272727;--acc:#ff5a36;--hero:#050505}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+h2{font-size:clamp(36px,5.4vw,60px);letter-spacing:-.01em}
+a{color:inherit}.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+section{padding:clamp(72px,10vw,128px) 0}
+.lede{color:var(--mute);max-width:60ch;margin:14px 0 0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:fixed;inset:0 0 auto;z-index:20;transition:background .3s,backdrop-filter .3s}
+nav.s{background:color-mix(in srgb,var(--hero) 82%,transparent);backdrop-filter:blur(12px)}
+nav .wrap{display:flex;align-items:center;gap:20px;height:64px;color:#fff}
+nav b{font-family:"Instrument Serif",serif;font-weight:400;font-size:26px;margin-inline-end:auto;text-decoration:none}
+nav a{text-decoration:none;font-size:15px;opacity:.85}nav a:hover{opacity:1}
+nav .cta{border:1px solid #ffffff66;border-radius:99px;padding:7px 16px;opacity:1}
+@media(max-width:720px){nav .hide{display:none}}
+</style>
+<nav id="nav"><div class="wrap"><b>Serkan Arslan</b><a class="hide" href="#isler">İşler</a><a class="hide" href="#lab">Laboratuvar</a><a class="hide" href="#yol">Yolculuk</a><a class="cta" href="#iletisim">İletişim</a></div></nav>
+
+<style>
+.hero{position:relative;min-height:100svh;background:var(--hero);color:#fff;overflow:hidden;display:flex;align-items:flex-end;padding:120px 0 48px}
+#land{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
+.hero .wrap{position:relative;width:100%;pointer-events:none}
+.hero h1{font-size:clamp(64px,13vw,184px);letter-spacing:-.03em;line-height:.9}
+.hero h1 i{display:block}
+.role{margin-top:22px;font-size:clamp(17px,2vw,22px);font-weight:600;color:#fff;display:inline-flex;align-items:center;gap:10px}
+.role::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--acc);flex:none}
+.hero p{font-size:clamp(18px,2vw,22px);max-width:34ch;margin:10px 0 0;color:#d6d4ce}
+.hero .row{display:flex;flex-wrap:wrap;gap:24px 40px;align-items:flex-end;justify-content:space-between}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px;pointer-events:auto}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:99px;background:#f2f0ea;color:#0a0a0a;font-weight:600;text-decoration:none}
+.btn.o{background:transparent;color:#fff;border:1px solid #ffffff70}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.read{pointer-events:auto;background:#111111cc;backdrop-filter:blur(8px);border:1px solid #ffffff26;border-radius:16px;padding:16px 18px;font-size:13px;line-height:1.75;min-width:240px}
+.read div{display:flex;justify-content:space-between;gap:24px}.read span{color:#8a8984}
+.read em{display:block;font-style:normal;color:#a9a7a1;margin-top:8px;border-top:1px solid #ffffff1f;padding-top:8px;font-family:"Instrument Sans",sans-serif;font-size:13px}
+.read button{all:unset;cursor:pointer;color:var(--acc);font-weight:600}
+</style>
+<header class="hero" id="top">
+<canvas id="land" aria-label="İmleçle şekillenen canlı kayıp yüzeyi ve üzerinde gradyan inişi yapan noktalar"></canvas>
+<div class="wrap">
+<div class="row">
+<div>
+<h1>Serkan<i>Arslan</i></h1>
+<div class="role">Senior Data Scientist · Applied AI &amp; LLM Systems</div>
+<p>Büyük modelleri küçültüyor, tahminleri üretime taşıyor, makine öğrenmesini öğretiyorum.</p>
+<div class="btns"><a class="btn" href="#isler">İşlerime bak</a><a class="btn o" href="https://github.com/serkanars">GitHub</a></div>
+</div>
+<div class="read mono" aria-live="off">
+<div><span>optimizer</span><b>SGD + momentum</b></div>
+<div><span>adım</span><b id="rStep">0</b></div>
+<div><span>kayıp</span><b id="rLoss">—</b></div>
+<div><span>aktif nokta</span><b id="rN">1</b></div>
+<em>İmleç yeni bir minimum açar. Tıklayınca yeni bir başlangıç noktası düşer. <button id="reset" type="button">Sıfırla</button></em>
+</div>
+</div>
+</div>
+</header>
+
+<style>
+.facts{background:var(--hero);color:#fff;border-block:1px solid var(--line)}
+.facts .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;padding-block:36px}
+.facts b{display:block;font-family:"Instrument Serif",serif;font-weight:400;font-size:clamp(40px,5vw,60px);line-height:1}
+.facts span{color:#a9a7a1;font-size:15px}
+@media(max-width:720px){.facts .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<div class="facts"><div class="wrap">
+<div><b>~8 yıl</b><span>veri bilimi ve yapay zekâ deneyimi</span></div>
+<div><b>2024–2026</b><span>TurkNet’te kıdemli veri bilimci</span></div>
+<div><b>2 üniversite</b><span>Hacettepe ve Adıyaman’da eğitmenlik</span></div>
+<div><b>İstatistik</b><span>lisans, Eskişehir Osmangazi Üniversitesi</span></div>
+</div></div>
+
+<style>
+.areas{display:grid;margin-top:48px;border-top:1px solid var(--line)}
+.area{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.6fr) auto;gap:16px 40px;align-items:baseline;padding:28px 0;border-bottom:1px solid var(--line);transition:padding .3s}
+.area h3{font-size:clamp(28px,3.4vw,40px)}
+.area p{margin:0;color:var(--mute)}
+.area .tags{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.tag{font-size:13px;border:1px solid var(--line);border-radius:99px;padding:3px 10px;white-space:nowrap;background:var(--panel)}
+.area:hover{padding-inline:12px}.area:hover h3{color:var(--blue)}
+.area:hover h3{color:var(--acc)!important}
+@media(max-width:820px){.area{grid-template-columns:minmax(0,1fr)}.area .tags{justify-content:flex-start}}
+</style>
+<section id="alanlar"><div class="wrap">
+<h2>Beş alanda derinleşiyorum</h2>
+<p class="lede">Bir modelin laboratuvardan çıkıp her gün gerçek veriyle çalıştığı noktayı seviyorum. Çalıştığım alanların hepsi o noktaya çıkıyor.</p>
+<div class="areas" id="areas"></div>
+</div></section>
+
+<style>
+#isler{background:var(--panel);border-block:1px solid var(--line)}
+.cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:48px}
+.case{position:relative;display:flex;flex-direction:column;gap:14px;padding:28px;border-radius:22px;background:var(--bg);border:1px solid var(--line);overflow:hidden}
+.case.big{grid-column:1/-1;background:linear-gradient(135deg,#1a1a1a,#0d0d0d);color:#fff;border:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.case h3{font-size:clamp(28px,3vw,38px)}
+.case p{margin:0;color:var(--mute)}.case.big p{color:#c4c2bc}
+.case .k{font-size:14px;color:var(--mute)}.case.big .k{color:#8a8984}
+.case .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.case.big .tag{background:#ffffff14;border-color:#ffffff30}
+.case a.more{font-weight:600;text-decoration:none;color:var(--acc)}
+.pipe{display:grid;gap:10px;align-content:center}
+.pipe div{display:flex;align-items:center;gap:12px;font-size:15px}
+.pipe i{flex:none;height:12px;border-radius:99px;background:#ffffff40}
+.pipe i.on{background:var(--acc)}
+.pipe small{color:#8a8984;font-size:13px}
+@media(max-width:820px){.cases,.case.big{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="isler"><div class="wrap">
+<h2>Son dönemde üzerinde çalıştıklarım</h2>
+<p class="lede">TurkNet’teki iş projeleri ile kendi açık kaynak ve yan projelerim bir arada. Şirket içi projelerde yalnızca yaklaşımı anlatıyorum.</p>
+<div class="cases">
+<article class="case big">
+<div style="display:flex;flex-direction:column;gap:14px">
+<span class="k">TurkNet · 2024–2026</span>
+<h3>LLM’den SLM’e: çağrı merkezi kalite analizi</h3>
+<p>Çağrı dökümlerini 14 kalite kriterine göre puanlayan LLM tabanlı sistemi, şirketin kendi GPU’larında çalışan küçük bir karar modeliyle değiştiren PoC çalışmasını yürüttüm. Qwen3-0.6B omurgası, LoRA ve bir sınıflandırma başlığı; paralelde TabiBERT kodlayıcı dalı. Her deneyde tek bir değişiklik, mühendislik yükü en düşükte.</p>
+<div class="tags"><span class="tag">Qwen3-0.6B</span><span class="tag">LoRA</span><span class="tag">TabiBERT</span><span class="tag">Türkçe NLP</span><span class="tag">çok etiketli sınıflandırma</span></div>
+</div>
+<div class="pipe" aria-label="Model akışı">
+<div><i class="on" style="width:100%"></i></div><small>Çağrı dökümü</small>
+<div><i style="width:82%"></i></div><small>Qwen3-0.6B + LoRA adaptörleri</small>
+<div><i style="width:56%"></i></div><small>Sınıflandırma başlığı</small>
+<div><i class="on" style="width:34%"></i></div><small>14 kriter için karar · bulut LLM maliyeti yok</small>
+</div>
+</article>
+<article class="case">
+<span class="k">TurkNet · üretime alındı</span>
+<h3>time-series-engine</h3>
+<p>Birden çok algoritmayı aynı seride eğitip karşılaştıran, en iyisini seçen tahmin motoru. Airflow ile zamanlanacak şekilde üretime aldım.</p>
+<div class="tags"><span class="tag">Prophet</span><span class="tag">Airflow</span><span class="tag">model seçimi</span><span class="tag">MLOps</span></div>
+</article>
+<article class="case">
+<span class="k">Kişisel proje · Medium serisi</span>
+<h3>Adım adım AI agent harness</h3>
+<p>Kendi bilgisayarımda çalışan, kritik adımlarda Telegram üzerinden onay isteyen ve cevaba göre devam eden bir görev ajanı. Yazdıkça Medium’da seri olarak paylaşıyorum.</p>
+<div class="tags"><span class="tag">LangGraph</span><span class="tag">LangChain</span><span class="tag">Ollama</span><span class="tag">LangSmith</span><span class="tag">human-in-the-loop</span></div>
+<a class="more" href="https://medium.com/@serkanars">Seriyi oku →</a>
+</article>
+<article class="case">
+<span class="k">Açık kaynak</span>
+<h3>ml-sherlock</h3>
+<p>GitHub’daki açık kaynak makine öğrenmesi projem. Kodu ve dokümantasyonu herkese açık.</p>
+<div class="tags"><span class="tag">Python</span><span class="tag">açık kaynak</span></div>
+<a class="more" href="https://github.com/serkanars/ml-sherlock">Repoyu incele →</a>
+</article>
+<article class="case">
+<span class="k">Yan proje · üretken yapay zekâ</span>
+<h3>Toonella</h3>
+<p>2–5 yaş için 3D animasyon serisi: Renkli Vadi’de yaşayan Lola, Bobo ve Bonnie. Karakter tutarlılığı ve video üretimi için üretken modellerle deneyler yapıyorum.</p>
+<div class="tags"><span class="tag">video üretimi</span><span class="tag">karakter tutarlılığı</span><span class="tag">YouTube</span></div>
+</article>
+</div>
+</div></section>
+
+<style>
+#lab .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:48px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:16px}
+.box h3{font-size:30px}.box p{margin:0;color:var(--mute);font-size:15px}
+.out{font-family:"Instrument Serif",serif;font-size:clamp(24px,2.6vw,32px);line-height:1.25;min-height:3.8em}
+.out b{font-weight:400;color:var(--acc)}
+.ctl{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.ctl label{font-size:15px;font-weight:600}
+input[type=range]{flex:1;min-width:160px;accent-color:var(--acc);height:44px}
+.ctl output{font-size:15px;min-width:5ch}
+.sbtn{min-height:44px;padding:0 18px;border-radius:99px;border:0;background:var(--ink);color:var(--bg);font:600 15px "Instrument Sans",sans-serif;cursor:pointer}
+.probs{display:grid;gap:6px}
+.pr{display:grid;grid-template-columns:9em minmax(0,1fr) 3.5em;gap:10px;align-items:center;font-size:14px}
+.pr i{display:block;height:10px;border-radius:99px;background:var(--blue);transition:width .35s}
+.pr.pick i{background:var(--acc)}.pr span:last-child{text-align:end;color:var(--mute)}
+#emb{width:100%;height:420px;display:block;touch-action:none}
+#emb text{font:13px "Instrument Sans",sans-serif;fill:var(--ink)}
+.nn{font-size:14px;color:var(--mute);min-height:2.6em}.nn b{color:var(--ink)}
+@media(max-width:900px){#lab .grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="lab"><div class="wrap">
+<h2>Laboratuvar: kendinizi deneyin</h2>
+<p class="lede">İki küçük oyuncak. Birincisi kendimi bir dil modelinin kelime seçimiyle anlatıyor, ikincisi becerilerimi bir gömme uzayına yerleştiriyor.</p>
+<div class="grid">
+<div class="box">
+<h3>Sıcaklık ayarlı biyografi</h3>
+<p>Model her boşluk için aday kelimeleri puanlıyor. Sıcaklık düşükken en olası kelimeyi seçer, yükseldikçe cesurlaşır.</p>
+<div class="out" id="bio" aria-live="polite"></div>
+<div class="ctl"><label for="temp">Sıcaklık</label><input id="temp" type="range" min="0.1" max="2" step="0.1" value="0.7"><output id="tOut" class="mono">0.7</output><button class="sbtn" id="sample" type="button">Yeniden örnekle</button></div>
+<div class="probs" id="probs"></div>
+<p id="slotName" class="mono" style="font-size:13px"></p>
+</div>
+<div class="box">
+<h3>Becerilerimin gömme uzayı</h3>
+<p>Benzer beceriler birbirine yakın duruyor. Bir noktanın üstüne gelin ya da dokunun; en yakın üç komşusu ve kosinüs benzerliği görünsün.</p>
+<svg id="emb" role="img" aria-label="Becerilerin iki boyutlu gömme haritası"></svg>
+<div class="nn" id="nn">Bir beceri seçin.</div>
+</div>
+</div>
+</div></section>
+
+<style>
+#yol{background:var(--hero);color:#fff;border-top:1px solid var(--line)}
+#yol .lede{color:#a9a7a1}
+.tl{margin-top:48px;display:grid;gap:0}
+.st{display:grid;grid-template-columns:10em minmax(0,1fr);gap:24px;padding:24px 0;border-top:1px solid #ffffff26;position:relative}
+.st:last-child{border-bottom:1px solid #ffffff26}
+.st time{font-size:14px;color:#8a8984;padding-top:8px}
+.st h3{font-size:clamp(28px,3.2vw,40px)}
+.st p{margin:6px 0 0;color:#c4c2bc;max-width:62ch}
+.st.now h3::after{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--acc);margin-inline-start:12px;vertical-align:middle;box-shadow:0 0 0 0 var(--acc);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 12px #ff5a3600}100%{box-shadow:0 0 0 0 #ff5a3600}}
+@media(max-width:640px){.st{grid-template-columns:minmax(0,1fr);gap:4px}}
+</style>
+<section id="yol"><div class="wrap">
+<h2>Yolculuk</h2>
+<p class="lede">İstatistik eğitimiyle başlayan, yapay zekâ girişimlerinden otomotive, oradan telekomünikasyona uzanan yaklaşık sekiz yıl.</p>
+<div class="tl" id="tl"></div>
+</div></section>
+
+<style>
+#iletisim .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:end}
+#iletisim h2{font-size:clamp(48px,8vw,108px);letter-spacing:-.02em}
+.links{display:grid;border-top:1px solid var(--line)}
+.links a{display:flex;justify-content:space-between;align-items:center;padding:22px 0;border-bottom:1px solid var(--line);text-decoration:none;font-size:20px;font-weight:600}
+.links a span{color:var(--mute);font-weight:400;font-size:15px}
+.links a:hover{color:var(--acc)}
+footer{padding:28px 0;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:820px){#iletisim .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="iletisim"><div class="wrap">
+<div><h2>Birlikte bir şey <i>eğitelim.</i></h2><p class="lede">Proje, konuşma, eğitim ya da sadece bir model mimarisi üzerine sohbet için bana bu kanallardan ulaşabilirsiniz.</p></div>
+<div class="links">
+<a href="https://www.linkedin.com/in/serkanars">LinkedIn <span>/in/serkanars ↗</span></a>
+<a href="https://github.com/serkanars">GitHub <span>@serkanars ↗</span></a>
+<a href="https://medium.com/@serkanars">Medium <span>@serkanars ↗</span></a>
+</div>
+</div></section>
+<footer><div class="wrap"><span>© 2026 Serkan Arslan</span><span>Açılıştaki yüzey her ziyarette yeniden üretilir.</span></div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* nav */
+const nav=$('#nav');
+addEventListener('scroll',()=>nav.classList.toggle('s',scrollY>40),{passive:true});
+
+/* areas */
+const areas=[
+['Büyük ve küçük dil modelleri','LLM tabanlı sistemleri, kendi donanımında çalışan küçük ve ince ayarlı modellere dönüştürmek: maliyeti düşürüp kontrolü içeride tutmak.',['Qwen3','LoRA','Türkçe NLP']],
+['Zaman serisi tahmini','Birden çok algoritmayı yarıştıran, en iyisini seçen ve her gün kendiliğinden çalışan tahmin hatları.',['Prophet','model seçimi','Airflow']],
+['MLOps ve üretim','Modeli bir defterden çıkarıp zamanlanmış, izlenebilir ve tekrarlanabilir bir servise çevirmek.',['Airflow','GPU','izleme']],
+['Agent sistemleri','Araç kullanan, gerektiğinde insandan onay isteyen ve kararlarını izleyebildiğim ajanlar.',['LangGraph','Ollama','LangSmith']],
+['Eğitim ve paylaşım','Sektör Kampüste programında Modern ML Mimarileri Geliştirme dersini veriyor, öğrendiklerimi Medium’da yazıyorum.',['Hacettepe','Adıyaman','Medium']]
+];
+$('#areas').innerHTML=areas.map(a=>`<div class="area"><h3>${a[0]}</h3><p>${a[1]}</p><div class="tags">${a[2].map(t=>`<span class="tag">${t}</span>`).join('')}</div></div>`).join('');
+
+/* timeline */
+const tl=[
+['Başlangıç','Lisans · İstatistik','Eskişehir Osmangazi Üniversitesi. Bugün yaptığım her şeyin temelindeki olasılık ve çıkarım bakışı buradan geliyor.'],
+['Erken dönem','Zackai','Yapay zekâ odaklı bir ekipte, ürüne dönüşen ilk modeller.'],
+['Sonra','DATAMIND','Farklı sektörlerden veri problemleri ve danışmanlık projeleri.'],
+['Sonra','Otokoç Otomotiv','Büyük ölçekli bir kurumda, iş birimleriyle omuz omuza veri bilimi.'],
+['05/2024 – 11/2026','TurkNet · Kıdemli Veri Bilimci','Zaman serisi tahmin motoru, çağrı merkezi kalite analizinde LLM’den SLM’e geçiş ve şirket içi yapay zekâ çalışmaları.'],
+['09/2026 – bugün','Sektör Kampüste · Eğitmen','Hacettepe ve Adıyaman üniversitelerinde Modern ML Mimarileri Geliştirme dersi.',1]
+];
+$('#tl').innerHTML=tl.map(t=>`<div class="st${t[3]?' now':''}"><time class="mono">${t[0]}</time><div><h3>${t[1]}</h3><p>${t[2]}</p></div></div>`).join('');
+
+/* ===== hero: loss landscape ===== */
+const cv=$('#land'),cx=cv.getContext('2d');
+let W=0,H=0,dpr=1,t=0,step=0;
+const mouse={x:-1,y:-1,on:false};
+const seed=Math.random()*1000;
+const wells=Array.from({length:5},(_,i)=>({x:.15+Math.random()*.7,y:.15+Math.random()*.65,a:.6+Math.random()*.8,s:.08+Math.random()*.12,p:Math.random()*6}));
+function f(x,y){ // x,y in 0..1 (normalised), returns loss
+  let v=.9+.35*Math.sin(x*5.1+seed+t*.12)*Math.cos(y*4.3-t*.09)+.18*Math.sin((x+y)*9+seed);
+  for(const w of wells){const wx=w.x+.03*Math.sin(t*.2+w.p),wy=w.y+.03*Math.cos(t*.17+w.p);const d=((x-wx)**2+(y-wy)**2)/(w.s*w.s);v-=w.a*Math.exp(-d)}
+  if(mouse.on){const d=((x-mouse.x)**2+(y-mouse.y)**2)/.012;v-=1.3*Math.exp(-d)}
+  return v;
+}
+let opts=[];
+function addOpt(x,y){opts.push({x,y,vx:0,vy:0,trail:[]});if(opts.length>7)opts.shift()}
+function resize(){dpr=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)}
+const ro=new ResizeObserver(()=>{resize();if(reduce)draw()});ro.observe(cv);
+function reset(){opts=[];addOpt(.1+Math.random()*.2,.12+Math.random()*.2);addOpt(.75+Math.random()*.15,.15+Math.random()*.2);step=0}
+reset();
+$('#reset').addEventListener('click',e=>{e.stopPropagation();reset();if(reduce)draw()});
+cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mouse.x=(e.clientX-r.left)/r.width;mouse.y=(e.clientY-r.top)/r.height;mouse.on=true});
+cv.addEventListener('pointerleave',()=>mouse.on=false);
+cv.addEventListener('click',e=>{const r=cv.getBoundingClientRect();addOpt((e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height);if(reduce)draw()});
+
+const levels=18;
+function draw(){
+  cx.clearRect(0,0,W,H);
+  const cs=W<700?12:10, nx=Math.ceil(W/cs)+1, ny=Math.ceil(H/cs)+1;
+  const g=new Float32Array(nx*ny);let mn=1e9,mx=-1e9;
+  for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const v=f(i*cs/W,j*cs/H);g[j*nx+i]=v;if(v<mn)mn=v;if(v>mx)mx=v}
+  for(let L=1;L<levels;L++){
+    const th=mn+(mx-mn)*L/levels;
+    const deep=L/levels;
+    cx.strokeStyle=`rgba(255,255,255,${.08+.38*(1-deep)})`;
+    cx.lineWidth=L%4===0?1.3:.7;
+    cx.beginPath();
+    for(let j=0;j<ny-1;j++)for(let i=0;i<nx-1;i++){
+      const a=g[j*nx+i],b=g[j*nx+i+1],c=g[(j+1)*nx+i+1],d=g[(j+1)*nx+i];
+      const k=(a>th?8:0)|(b>th?4:0)|(c>th?2:0)|(d>th?1:0);
+      if(k===0||k===15)continue;
+      const x=i*cs,y=j*cs;
+      const T=[x+cs*(th-a)/(b-a),y],R=[x+cs,y+cs*(th-b)/(c-b)],B=[x+cs*(th-d)/(c-d),y+cs],Lf=[x,y+cs*(th-a)/(d-a)];
+      const seg=(p,q)=>{cx.moveTo(p[0],p[1]);cx.lineTo(q[0],q[1])};
+      switch(k){case 1:case 14:seg(Lf,B);break;case 2:case 13:seg(B,R);break;case 3:case 12:seg(Lf,R);break;case 4:case 11:seg(T,R);break;case 5:seg(Lf,T);seg(B,R);break;case 6:case 9:seg(T,B);break;case 7:case 8:seg(Lf,T);break;case 10:seg(T,R);seg(Lf,B);break}
+    }
+    cx.stroke();
+  }
+  // optimizers
+  let best=1e9;
+  for(const o of opts){
+    const h=.002,gx=(f(o.x+h,o.y)-f(o.x-h,o.y))/(2*h),gy=(f(o.x,o.y+h)-f(o.x,o.y-h))/(2*h);
+    o.vx=.88*o.vx-.0006*gx;o.vy=.88*o.vy-.0006*gy;
+    o.x=Math.min(.99,Math.max(.01,o.x+o.vx));o.y=Math.min(.99,Math.max(.01,o.y+o.vy));
+    o.trail.push([o.x*W,o.y*H]);if(o.trail.length>140)o.trail.shift();
+    cx.beginPath();o.trail.forEach((p,i)=>i?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1]));
+    cx.strokeStyle='rgba(255,90,54,.85)';cx.lineWidth=2;cx.stroke();
+    cx.beginPath();cx.arc(o.x*W,o.y*H,6,0,7);cx.fillStyle='#ff5a36';cx.fill();
+    cx.beginPath();cx.arc(o.x*W,o.y*H,13,0,7);cx.strokeStyle='rgba(255,90,54,.35)';cx.lineWidth=1;cx.stroke();
+    best=Math.min(best,(f(o.x,o.y)-mn)/(mx-mn));
+  }
+  if(mouse.on){cx.beginPath();cx.arc(mouse.x*W,mouse.y*H,22,0,7);cx.strokeStyle='rgba(255,255,255,.6)';cx.setLineDash([3,5]);cx.stroke();cx.setLineDash([])}
+  $('#rStep').textContent=step.toLocaleString('tr-TR');
+  $('#rLoss').textContent=best.toFixed(4);
+  $('#rN').textContent=opts.length;
+}
+let vis=true;
+const io=new IntersectionObserver(e=>vis=e[0].isIntersecting);io.observe(cv);
+let last=0;
+function loop(ts){requestAnimationFrame(loop);if(!vis||ts-last<33)return;last=ts;t+=.033;step++;draw()}
+if(reduce){resize();draw()}else requestAnimationFrame(loop);
+
+/* ===== temperature sampler ===== */
+const slots=[
+['Ben','',[['Serkan',3],['Serkan',3]]],
+['ROL',', ',[['bir veri bilimciyim',3.2],['bir model terbiyecisiyim',1.4],['bir istatistikçiyim',2.2],['bir gradyan avcısıyım',.6]]],
+['AMAÇ',' ve ',[['büyük modelleri küçültüyorum',2.8],['tahminleri üretime taşıyorum',2.5],['kayıp fonksiyonlarıyla pazarlık ediyorum',.7],['GPU belleğinden son megabaytı sıkıyorum',1]]],
+['NİTELİK','. En çok ',[['sade ve ölçülebilir çözümleri',3],['her seferinde tek değişkeni değiştirmeyi',2.4],['p-değerinden çok iş etkisini',1.6],['gece 3’te yakınsayan modelleri',.5]]],
+['KAPANIŞ',' seviyorum; ',[['bildiklerimi de öğretiyorum',2.6],['öğrendiklerimi Medium’da yazıyorum',2.2],['bir ajanı Telegram’dan onaylıyorum',1],['aklım hep bir sonraki epoch’ta',.6]]]
+];
+let picks=[],shown=1;
+function softmax(ls,T){const m=Math.max(...ls);const e=ls.map(l=>Math.exp((l-m)/T));const s=e.reduce((a,b)=>a+b,0);return e.map(x=>x/s)}
+function sample(){const T=+$('#temp').value;picks=slots.map(s=>{const p=softmax(s[2].map(c=>c[1]),T);let r=Math.random(),i=0;for(;i<p.length-1;i++){r-=p[i];if(r<=0)break}return i});renderBio(1)}
+function renderBio(sl){
+  shown=sl;const T=+$('#temp').value;
+  $('#tOut').textContent=T.toFixed(1);
+  let html='';slots.forEach((s,i)=>{const w=s[2][picks[i]][0];html+=i===0?`Ben ${esc(w)}`:`${s[1]}<b>${esc(w)}</b>`});
+  $('#bio').innerHTML=html+'.';
+  const s=slots[sl],p=softmax(s[2].map(c=>c[1]),T);
+  $('#slotName').textContent=`Gösterilen olasılıklar: ${s[0]} boşluğu · ${sl}/4 · T=${T.toFixed(1)}`;
+  $('#probs').innerHTML=s[2].map((c,i)=>`<div class="pr${i===picks[sl]?' pick':''}"><span>${esc(c[0])}</span><span><i style="width:${(p[i]*100).toFixed(1)}%"></i></span><span class="mono">${(p[i]*100).toFixed(0)}%</span></div>`).join('');
+}
+$('#temp').addEventListener('input',sample);
+$('#sample').addEventListener('click',sample);
+sample();
+let cyc=1;
+if(!reduce)setInterval(()=>{cyc=cyc%4+1;renderBio(cyc)},3200);
+
+/* ===== embedding map ===== */
+const skills=[
+['Qwen3',.18,.22,0],['LoRA',.26,.14,0],['ince ayar',.32,.27,0],['Türkçe NLP',.12,.36,0],['TabiBERT',.22,.42,0],['sınıflandırma',.36,.4,0],
+['Prophet',.74,.2,1],['zaman serisi',.84,.3,1],['model seçimi',.66,.32,1],['istatistik',.62,.48,1],
+['Airflow',.78,.62,2],['MLOps',.68,.72,2],['GPU',.48,.6,2],['Python',.52,.46,2],
+['LangGraph',.2,.72,3],['Ollama',.3,.84,3],['LangSmith',.12,.86,3],['agent',.28,.64,3],
+['eğitmenlik',.88,.86,4],['Medium',.9,.72,4]
+];
+const cols=['#f2f0ea','#ff5a36','#0e9f6e','#9b5de5','#e0a100'];
+const svg=$('#emb');let sel=-1;
+function nearest(i){const a=skills[i];return skills.map((b,j)=>[j,Math.hypot(a[1]-b[1],a[2]-b[2])]).filter(x=>x[0]!==i).sort((x,y)=>x[1]-y[1]).slice(0,3)}
+function drawEmb(){
+  const w=svg.clientWidth,h=svg.clientHeight,pd=36,X=v=>pd+v*(w-2*pd),Y=v=>pd+v*(h-2*pd);
+  let s='';
+  if(sel>=0){for(const [j,d] of nearest(sel))s+=`<line x1="${X(skills[sel][1])}" y1="${Y(skills[sel][2])}" x2="${X(skills[j][1])}" y2="${Y(skills[j][2])}" stroke="${cols[skills[sel][3]]}" stroke-width="1.5" stroke-dasharray="4 4"/>`}
+  skills.forEach((k,i)=>{const on=sel<0||i===sel||nearest(sel).some(n=>n[0]===i);
+    s+=`<g data-i="${i}" style="cursor:pointer;opacity:${on?1:.25};transition:opacity .25s"><circle cx="${X(k[1])}" cy="${Y(k[2])}" r="${i===sel?9:6}" fill="${cols[k[3]]}"/><circle cx="${X(k[1])}" cy="${Y(k[2])}" r="22" fill="transparent"/><text x="${X(k[1])+11}" y="${Y(k[2])+4}" ${X(k[1])>w-90?`text-anchor="end" dx="-22"`:''}>${esc(k[0])}</text></g>`});
+  svg.innerHTML=s;
+}
+function pick(i){sel=i;drawEmb();const nn=nearest(i);$('#nn').innerHTML=`<b>${esc(skills[i][0])}</b> için en yakınlar: `+nn.map(([j,d])=>`${esc(skills[j][0])} <span class="mono">(${(1-d*1.2).toFixed(2)})</span>`).join(' · ')}
+svg.addEventListener('pointerover',e=>{const g=e.target.closest('g');if(g)pick(+g.dataset.i)});
+svg.addEventListener('click',e=>{const g=e.target.closest('g');if(g)pick(+g.dataset.i)});
+const ro2=new ResizeObserver(drawEmb);ro2.observe(svg);
+}
+</script>
+</body>
+</html>
